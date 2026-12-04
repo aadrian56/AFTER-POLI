@@ -1,0 +1,44 @@
+Ruleta After Poli · Auditoría de lógica
+
+Uso en la fiesta
+Abrir index.html con doble clic y conservar a su lado los archivos del proyecto.
+Se comprobaron los siete recursos locales que carga el HTML o su hoja de estilos.
+La ruleta funciona sin instalación, servidor ni conexión a internet.
+
+Incidencias reproducidas y corregidas
+1. Al guardar 1–50 y recargar, volvía el rango inicial 1–569. Ahora se recuperan
+   el rango y el sonido al recargar la misma pestaña si el navegador permite
+   almacenar la sesión. Si lo bloquea, las preferencias y el último ganador
+   se conservan en memoria hasta cerrar o recargar la página.
+2. Si se cancelaba la animación de la ficha en tránsito, el giro podía quedar
+   bloqueado. Se simuló esa cancelación y se verificó que el número se confirma,
+   la ficha se retira y los controles vuelven a estar disponibles.
+
+Pruebas realizadas
+• Se enumeraron los boletos formados por cada prefijo en 17 intervalos o anchos.
+  Entre 1 y 569, las combinaciones completas son exactamente 001 a 569.
+  Con 56 fijado solo caben 560–569, y con 00 fijado solo caben 001–009.
+• Se verificaron el cero, un único boleto, negativos, rangos que cruzan por cero,
+  los saltos 9/10, 99/100 y 999/1000, y extremos seguros de 16 cifras.
+• Para 1–569 se recorrieron todos los índices de selección con ganador previo
+  1, 285, 569, 700 y sin ganador previo. Cada índice aceptado correspondió a un
+  boleto elegible distinto. También se forzó el descarte de una muestra aleatoria
+  sobrante y la lectura de la siguiente.
+• Se verificó el rechazo de límites vacíos, invertidos, fraccionarios o fuera
+  de la precisión admitida. El rango vigente siguió disponible tras cancelar.
+• En giros simulados se comprobó por fotograma que el sector resaltado bajo
+  el puntero coincidiera con el dígito del panel. Se comprobaron ambos lados
+  de la rueda cuando una cifra aparece dos veces y los finales 001 y 569.
+• Un doble clic no lanzó dos sorteos. Con dos boletos los ganadores alternaron.
+  Con un único boleto ya premiado, el siguiente intento abrió la configuración.
+  Se comprobó la exclusión del último ganador al recargar en la misma sesión.
+• Se simularon movimiento reducido, sonido desactivado y almacenamiento bloqueado.
+
+Alcance
+Las pruebas de lógica se ejecutaron con el DOM, el reloj y la selección aleatoria
+controlados para poder reproducir los extremos. La apariencia en el proyector y
+el volumen de los altavoces quedan para la revisión presencial.
+
+Ajuste del puntero
+El barrido luminoso recorre el aro durante el giro y pasa por debajo del
+puntero fijo que señala la cifra.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#242a40"/><stop offset="1" stop-color="#090d16"/></radialGradient>
+    <radialGradient id="spark"><stop stop-color="white"/><stop offset=".13" stop-color="#aacdff"/><stop offset="1" stop-color="#7375ef" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wire"><stop stop-color="#368da5"/><stop offset=".5" stop-color="#74507f"/><stop offset="1" stop-color="#c1497d"/></linearGradient>
+    <g id="star"><circle r="12" fill="url(#spark)"/><path d="M-6 0H6 M0 -6V6" stroke="#dae8ff" opacity=".75" stroke-width=".8"/></g>
+    <pattern id="dust" width="193" height="141" patternUnits="userSpaceOnUse"><g fill="#b6cdee"><circle cx="13" cy="23" r="1"/><circle cx="158" cy="95" r=".8"/><circle cx="77" cy="112" r="1.3"/></g></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <path fill="#262c40" opacity=".44" d="M0 0l190 190L320 0z M0 490l190-300 73 214z M263 404l207 178-381 114z M1020 0l255 167 209-167z M1275 167l325 129-188 142z M1022 615l390-177-102 288z M1310 726l290 174h-440z"/>
+  <path fill="#070a12" opacity=".58" d="M0 490l263-86-174 292z M89 696l381-114-123 318z M1020 0l255 167-132 151z M1412 438l188-142v293z M1022 615l288 111-150 174z"/>
+  <g fill="none" stroke="url(#wire)" stroke-width="1.3" opacity=".36">
+    <path d="M0 60l190 130L320 0 M0 490l190-300 73 214L89 696 0 651 M89 696l258 204 M190 190l280 392"/>
+    <path d="M1020 0l255 167L1484 0 M1143 318l132-151 137 271 188-142 M1412 438l188 151 M1022 615l390-177-102 288 290 174"/>
+  </g>
+  <path fill="url(#dust)" opacity=".32" d="M0 0h1600v900H0z"/>
+  <use href="#star" x="190" y="190"/><use href="#star" x="89" y="696"/><use href="#star" x="1275" y="167"/><use href="#star" x="1412" y="438"/><use href="#star" x="1310" y="726"/>
+</svg>

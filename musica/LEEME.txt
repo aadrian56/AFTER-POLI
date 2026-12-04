@@ -1,0 +1,6 @@
+Música del ganador
+
+Coloca aquí un archivo llamado ganador.mp3 y sonará cuando aparezca el número ganador.
+Si no hay archivo, la ruleta usa una versión sintetizada del estribillo de Jingle Bells.
+La música se detiene sola al iniciar un nuevo sorteo o al cambiar la configuración,
+y no suena si "Sonido del sorteo" está desactivado.

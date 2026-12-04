@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>After Poli Christmas Edition · Ruleta</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/svg.js/svg.min.js"></script>
+  <script defer src="index.js"></script>
+</head>
+<body>
+  <button class="settings-tab" id="settings" type="button" aria-label="Configurar sorteo" title="Configurar sorteo" aria-haspopup="dialog">⚙</button>
+  <main>
+    <section class="wheel-area" aria-label="Ruleta de números">
+      <div class="stage">
+        <svg class="disc" id="disc" viewBox="-100 -100 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="metal-number" x2="0" y2="1">
+              <stop stop-color="#ffffff"/>
+              <stop offset=".48" stop-color="#e9faff"/>
+              <stop offset=".52" stop-color="#abc9e0"/>
+              <stop offset="1" stop-color="#edf4ff"/>
+            </linearGradient>
+            <filter id="tube-glow" x="-108" y="-108" width="216" height="216" filterUnits="userSpaceOnUse">
+              <feGaussianBlur stdDeviation="1.2"/>
+            </filter>
+          </defs>
+          <g id="sectors"></g>
+        </svg>
+        <div class="rim-lights" aria-hidden="true"></div>
+        <button class="lever" id="lever" type="button" aria-label="Accionar la palanca de la ruleta" title="Girar la ruleta"><span class="arm"><i></i></span></button>
+        <div class="fx" id="fx" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="show" aria-label="Panel del sorteo">
+      <img class="event-logo" src="img.png" width="1254" height="1254" alt="After Poli Christmas Edition">
+      <div class="fx finale-fx" id="finale-fx" aria-hidden="true"></div>
+      <div class="readout">
+        <span id="caption">Números en juego</span>
+        <strong id="result"></strong>
+        <span id="announcement" class="sr-only" role="status"></span>
+      </div>
+      <button id="spin" class="primary" type="button"><span class="play" aria-hidden="true"></span><span id="action">Girar la ruleta</span></button>
+    </section>
+  </main>
+  <dialog id="config" aria-labelledby="config-title">
+    <form id="config-form">
+      <h2 id="config-title">Configurar sorteo</h2>
+      <div class="range-fields">
+        <label>Desde<input id="from" type="number" step="1" value="1" required></label>
+        <label>Hasta<input id="to" type="number" step="1" value="569" required></label>
+      </div>
+      <label class="sound"><input type="checkbox" id="sound" checked> Sonido del sorteo</label>
+      <p id="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel">Cancelar</button>
+        <button type="submit" class="primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
